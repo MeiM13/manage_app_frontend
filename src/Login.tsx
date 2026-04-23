@@ -13,11 +13,13 @@ function Login() {
                 username,
                 password,
             });
+            console.log(res);
             setMessage(`登录成功！欢迎 ${res.data.user.username}`);
             // 存储 token（模拟）
-            localStorage.setItem('token', res.data.token);
+            localStorage.setItem('token', res.data.access_token);
             // 可以跳转到首页或 dashboard
         } catch (err: any) {
+            console.error(err);
             setMessage(err.response?.data?.message || '登录失败');
         }
     };
